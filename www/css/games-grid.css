@@ -1,0 +1,49 @@
+/* SECTION: games grid — 2x2 launcher panel. Tile 1 is the daily challenge, tiles 2-4 launch games. */
+.games { width: 100%; display: flex; justify-content: center; margin-top: 4px; }
+
+.games__panel {
+  width: min(100%, 332px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  padding: 16px; border-radius: 42px;
+  background: linear-gradient(160deg, rgba(226, 238, 255, .9), rgba(199, 220, 252, .62));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 26px 40px -20px rgba(40, 90, 200, .5), inset 0 2px 0 rgba(255, 255, 255, .85);
+}
+
+.gtile {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; min-width: 0;
+  border-radius: 22%; overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .55), 0 14px 22px -10px rgba(30, 70, 170, .55);
+  transition: transform .45s var(--ease-spring), box-shadow .35s var(--ease-out), filter .25s;
+}
+.gtile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; -webkit-user-drag: none; }
+
+/* light sweep across every tile, staggered */
+.gtile::after {
+  content: ''; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 36%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .42), transparent);
+  transform: skewX(-18deg); animation: tileShine 6s ease-in-out infinite; animation-delay: calc(var(--n, 0) * 1.3s + 1.8s);
+}
+@keyframes tileShine { 0% { left: -60%; } 28%, 100% { left: 150%; } }
+
+.gtile:hover { transform: translateY(-4px) scale(1.045); filter: brightness(1.05); }
+.gtile:active { transform: scale(.93); transition-duration: .12s; }
+.gtile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* entrance pop, then a gentle float. `translate` floats independently of hover/press `transform`. */
+.games.is-in .gtile {
+  animation:
+    tilePop .75s var(--ease-spring) calc(var(--n, 0) * 90ms + 150ms) backwards,
+    tileFloat 5.2s ease-in-out calc(var(--n, 0) * -1.3s) infinite;
+}
+@keyframes tilePop { from { opacity: 0; transform: scale(.55) translateY(24px); } }
+@keyframes tileFloat { 50% { translate: 0 -5px; } }
+
+.gtile.is-wobble { animation: tileWobble .55s ease; }
+@keyframes tileWobble {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(-5deg) scale(.96); }
+  40% { transform: rotate(4deg) scale(1.02); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}

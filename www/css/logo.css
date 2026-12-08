@@ -1,0 +1,32 @@
+/* SECTION: logo */
+.logo { position: relative; width: 100%; max-width: 390px; text-align: center; }
+
+.logo__swoosh { position: absolute; inset: 50% auto auto 50%; width: 112%; transform: translate(-50%, -48%); overflow: visible; }
+.logo__ring { transform-origin: 50% 50%; animation: swoosh 7s ease-in-out infinite alternate; filter: drop-shadow(0 8px 12px rgba(70, 130, 240, .25)); }
+@keyframes swoosh { to { transform: rotate(3deg) scale(1.04) translateX(8px); } }
+
+.logo__title {
+  position: relative; display: flex; justify-content: center; gap: .28em;
+  font-size: clamp(42px, 12.6vw, 54px); font-weight: 900; font-style: italic; letter-spacing: -1px; line-height: 1;
+}
+.logo__word { display: inline-block; opacity: 0; transform: translateY(24px) skewX(-8deg); }
+.logo__word--dark { color: #0f1d3a; text-shadow: 0 6px 12px rgba(14, 26, 51, .22); }
+.logo__word--blue {
+  background: linear-gradient(180deg, #3b8cff, #0b45d6); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 10px rgba(20, 80, 220, .35));
+}
+.logo.is-in .logo__word { animation: wordIn .9s var(--ease-spring) forwards; }
+.logo.is-in .logo__word--blue { animation-delay: .15s; }
+@keyframes wordIn { to { opacity: 1; transform: none; } }
+
+/* idle shimmer across the blue word */
+.logo.is-in .logo__word--blue { animation: wordIn .9s var(--ease-spring) .15s forwards, wordBreath 4s ease-in-out 1.2s infinite; }
+@keyframes wordBreath { 50% { filter: drop-shadow(0 8px 16px rgba(20, 80, 220, .55)) brightness(1.12); } }
+
+.logo__tick { position: absolute; top: -30px; left: 12%; width: 7px; height: 26px; border-radius: 7px; background: #3b8cff; transform-origin: bottom; }
+.logo__tick--a { transform: rotate(-50deg); animation: tickPop 2.6s ease-in-out infinite; }
+.logo__tick--b { left: calc(12% + 22px); top: -40px; transform: rotate(-12deg); animation: tickPop 2.6s ease-in-out infinite .3s; }
+@keyframes tickPop { 0%, 100% { opacity: .2; scale: .8; } 50% { opacity: 1; scale: 1.1; } }
+
+.logo__title:active .logo__word { animation: wordTap .4s var(--ease-spring); }
+@keyframes wordTap { 50% { transform: scale(1.08) rotate(-2deg); } }

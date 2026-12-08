@@ -1,0 +1,29 @@
+/* SECTION: tab bar */
+.tabbar {
+  position: absolute; z-index: 10; left: 16px; right: 16px; bottom: max(14px, env(safe-area-inset-bottom));
+  height: 92px; border-radius: 99px; display: flex; align-items: center; justify-content: space-around;
+  background: rgba(244, 248, 255, .9);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), 0 12px 30px -8px rgba(30, 80, 190, .3), inset 0 2px 0 #fff;
+}
+.tabbar__divider { width: 1.5px; height: 56px; background: rgba(150, 175, 220, .35); border-radius: 2px; }
+
+.tabbar__tab {
+  position: relative; z-index: 1; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  color: #8b9fcc; font-size: 24px; font-weight: 800;
+  transition: color .35s var(--ease-out), transform .4s var(--ease-spring);
+}
+.tabbar__tab svg { filter: drop-shadow(0 3px 4px rgba(40, 80, 180, .18)); transition: transform .5s var(--ease-spring); }
+.tabbar__tab span { font-size: 22px; line-height: 1; margin-top: -2px; }
+.tabbar__tab:hover { transform: translateY(-2px); }
+.tabbar__tab:active { transform: scale(.9); transition-duration: .1s; }
+.tabbar__tab.is-active { color: var(--blue-600); }
+.tabbar__tab.is-active svg { transform: translateY(-2px) scale(1.08); animation: tabPop .6s var(--ease-spring); }
+@keyframes tabPop { 0% { transform: scale(.7) rotate(-10deg); } 100% { transform: translateY(-2px) scale(1.08); } }
+
+/* moving underline pill under the active tab (positioned by tabbar.js) */
+.tabbar__pill {
+  position: absolute; bottom: 8px; left: 0; width: 36px; height: 6px; border-radius: 6px;
+  background: linear-gradient(90deg, #4a96ff, #1f66f2); box-shadow: 0 2px 8px rgba(31, 102, 242, .5);
+  transition: transform .55s var(--ease-spring), width .4s var(--ease-out);
+}

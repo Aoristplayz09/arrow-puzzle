@@ -1,0 +1,7 @@
+{
+  "appId": "com.arrowpuzzle.game",
+  "appName": "Arrow Puzzle",
+  "webDir": "www",
+  "backgroundColor": "#eaf2ff",
+  "server": { "androidScheme": "https" }
+}

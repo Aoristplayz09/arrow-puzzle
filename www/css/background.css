@@ -1,0 +1,47 @@
+/* SECTION: background */
+.bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+
+.bg__wave { position: absolute; border-radius: 50%; filter: blur(.5px); will-change: transform; }
+.bg__wave--1 {
+  width: 120%; height: 38%; left: -30%; top: -12%;
+  background: linear-gradient(135deg, #5aa4ff, #9cc6ff 70%, transparent);
+  opacity: .85; transform: rotate(-14deg);
+  animation: drift1 14s ease-in-out infinite alternate;
+}
+.bg__wave--2 {
+  width: 150%; height: 60%; left: -20%; top: 18%;
+  background: radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, .9), rgba(196, 218, 255, .35) 60%, transparent 72%);
+  transform: rotate(-16deg);
+  animation: drift2 18s ease-in-out infinite alternate;
+}
+.bg__wave--3 {
+  width: 130%; height: 42%; right: -45%; bottom: -14%;
+  background: linear-gradient(200deg, #8ebdff, #5b9bff 70%);
+  opacity: .8; transform: rotate(18deg);
+  animation: drift3 16s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: rotate(-10deg) translate(24px, 18px); } }
+@keyframes drift2 { to { transform: rotate(-12deg) translate(-30px, 22px); } }
+@keyframes drift3 { to { transform: rotate(14deg) translate(-26px, -20px); } }
+
+/* Floating ghost arrows + sparkles (injected by background.js) */
+.floater { position: absolute; pointer-events: none; will-change: transform; }
+.floater--arrow {
+  background: linear-gradient(135deg, rgba(160, 196, 255, .65), rgba(200, 220, 255, .45));
+  clip-path: polygon(50% 0, 100% 55%, 68% 55%, 68% 100%, 32% 100%, 32% 55%, 0 55%);
+  filter: drop-shadow(0 6px 10px rgba(80, 130, 230, .18));
+  animation: floatY var(--dur, 7s) ease-in-out infinite alternate;
+}
+.floater--spark {
+  background: radial-gradient(circle, #3d86ff, #1f66f2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+}
+@keyframes floatY {
+  from { transform: translateY(-9px) rotate(var(--rot, 0deg)); }
+  to   { transform: translateY(11px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(.55) rotate(0); opacity: .45; }
+  50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}

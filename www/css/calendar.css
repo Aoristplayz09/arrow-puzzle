@@ -1,0 +1,67 @@
+/* SECTION: calendar (Daily screen) */
+.dscreen__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dscreen__head h2 { font-size: 34px; font-weight: 900; letter-spacing: -.5px; color: var(--ink); line-height: 1; }
+.dscreen__chips { display: flex; align-items: center; gap: 8px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+  border-radius: 99px; font-size: 15px; font-weight: 800; white-space: nowrap;
+}
+.chip--stars { background: rgba(255, 255, 255, .85); color: #c07400; box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 6px 14px -6px rgba(30, 80, 190, .3); }
+.chip--stars svg { color: #ffb300; filter: drop-shadow(0 2px 2px rgba(200, 120, 0, .35)); }
+.chip--stars b.is-bump { animation: levelBump .6s var(--ease-spring); display: inline-block; }
+.chip--play {
+  color: #fff; background: linear-gradient(180deg, #3f8dff, #1f66f2);
+  box-shadow: 0 8px 16px -6px rgba(20, 85, 230, .7), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -3px 8px rgba(8, 40, 160, .3);
+  transition: transform .35s var(--ease-spring), filter .2s;
+}
+.chip--play:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.08); }
+.chip--play:active { transform: scale(.94); transition-duration: .1s; }
+.chip--play.is-done { background: linear-gradient(180deg, #4fd392, #20a86b); }
+
+.cal {
+  padding: 12px 12px 14px; border-radius: 30px;
+  background: rgba(255, 255, 255, .82); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 18px 36px -16px rgba(30, 80, 190, .4);
+}
+.cal__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cal__title { font-size: 19px; font-weight: 900; color: var(--ink); letter-spacing: .1px; }
+.cal__nav {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--blue-600); background: #e8f0ff;
+  transition: transform .35s var(--ease-spring), background .2s, opacity .2s;
+}
+.cal__nav:hover { background: #d8e6ff; transform: scale(1.08); }
+.cal__nav:active { transform: scale(.88); transition-duration: .1s; }
+.cal__nav:disabled { opacity: .3; pointer-events: none; }
+
+.cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 0; justify-items: center; }
+.cal__week span { font-size: 12px; font-weight: 800; letter-spacing: .6px; color: #8fa6d4; padding: 6px 0 4px; }
+
+.cal__day {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #24365f;
+  font-variant-numeric: tabular-nums;
+  transition: transform .3s var(--ease-spring), background .2s;
+}
+.cal__blank { width: 40px; height: 40px; }
+.cal__day:not(:disabled):hover { background: #e8f0ff; transform: scale(1.1); }
+.cal__day:active { transform: scale(.9); transition-duration: .1s; }
+.cal__day:disabled { color: #b9c7e4; cursor: default; }
+.cal__day.is-done { background: #dfeaff; color: #1450d6; }
+.cal__day.is-today {
+  color: #fff; background: linear-gradient(180deg, #4a96ff, #1f66f2);
+  box-shadow: 0 8px 14px -4px rgba(31, 102, 242, .65), inset 0 1px 0 rgba(255, 255, 255, .5);
+  animation: todayPulse 2.6s ease-in-out infinite;
+}
+@keyframes todayPulse { 50% { box-shadow: 0 8px 14px -4px rgba(31, 102, 242, .65), 0 0 0 6px rgba(31, 102, 242, .16), inset 0 1px 0 rgba(255, 255, 255, .5); } }
+.cal__star { position: absolute; right: -3px; top: -4px; width: 17px; height: 17px; color: #ffb300; filter: drop-shadow(0 1px 1px rgba(150, 90, 0, .4)); animation: starIn .5s var(--ease-spring) both; }
+@keyframes starIn { from { transform: scale(0) rotate(-60deg); } }
+
+.cal__grid.slide-next { animation: slideNext .4s var(--ease-out); }
+.cal__grid.slide-prev { animation: slidePrev .4s var(--ease-out); }
+@keyframes slideNext { from { opacity: 0; transform: translateX(26px); } }
+@keyframes slidePrev { from { opacity: 0; transform: translateX(-26px); } }
+
+.chip--play:disabled { background: #b9c9e6; box-shadow: none; filter: none; transform: none; cursor: default; }
+.chip--play:disabled svg { display: none; }

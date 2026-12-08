@@ -1,0 +1,13 @@
+/* SECTION: game host — full-screen overlay holding game.html, revealed with a circle from the tapped button */
+.gamehost {
+  position: absolute; inset: 0; z-index: 60; background: #04123a;
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 80%));
+  transition: clip-path .8s var(--ease-out);
+}
+.gamehost.is-open { clip-path: circle(150% at var(--ox, 50%) var(--oy, 80%)); }
+
+.gamehost__frame, .gamehost__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+.gamehost__spinner { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .5s; }
+.gamehost__spinner i { width: 54px; height: 54px; border-radius: 50%; border: 5px solid rgba(255, 255, 255, .2); border-top-color: #4cc3ff; animation: orbitSpin 1s linear infinite; }
+.gamehost.is-ready .gamehost__spinner { opacity: 0; }

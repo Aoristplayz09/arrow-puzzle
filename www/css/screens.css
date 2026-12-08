@@ -1,0 +1,21 @@
+/* Screen switching (Main <-> Daily). Both screens are stacked; the inactive one slides out. */
+[hidden] { display: none !important; }
+
+.screen, .dscreen {
+  position: absolute; inset: 0; z-index: 2;
+  transition: opacity .5s var(--ease-out), transform .6s var(--ease-out), visibility 0s 0s;
+}
+.screen { height: auto; }
+.screen.is-off  { opacity: 0; transform: translateX(-40px) scale(.98); visibility: hidden; pointer-events: none; transition: opacity .35s ease, transform .45s var(--ease-out), visibility 0s .45s; }
+.dscreen.is-off { opacity: 0; transform: translateX(40px)  scale(.98); visibility: hidden; pointer-events: none; transition: opacity .35s ease, transform .45s var(--ease-out), visibility 0s .45s; }
+
+.dscreen {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 68px) 18px 118px;
+}
+
+/* Replay the entrance each time the Daily screen opens */
+.dscreen:not(.is-off) .dscreen__head { animation: dRise .6s var(--ease-spring) both; }
+.dscreen:not(.is-off) .cal           { animation: dRise .7s var(--ease-spring) .08s both; }
+.dscreen:not(.is-off) .hist          { animation: dRise .7s var(--ease-spring) .16s both; }
+@keyframes dRise { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }

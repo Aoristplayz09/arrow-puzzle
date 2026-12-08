@@ -1,0 +1,51 @@
+/* SECTION: ads — banner slot at the top of the app + full-screen ad overlay (mock creative) */
+.adbanner {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
+  top: max(10px, env(safe-area-inset-top, 0px)); width: min(calc(100% - 32px), 340px); height: 52px;
+  border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .74); backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 8px 18px -10px rgba(30, 80, 190, .4);
+}
+.adbanner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7), transparent 70%); transform: translateX(-100%); animation: adShimmer 4.5s ease-in-out infinite 1s; }
+@keyframes adShimmer { 50%, 100% { transform: translateX(100%); } }
+.adbanner__tag { position: absolute; left: 8px; top: 6px; font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #fff; background: #8aa0cf; border-radius: 5px; padding: 2px 5px; }
+.adbanner__text { font-size: 13px; font-weight: 800; color: #5d78b3; }
+
+.adov {
+  position: absolute; inset: 0; z-index: 90; display: flex; flex-direction: column; gap: 14px;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(18px, env(safe-area-inset-bottom, 0px));
+  background: rgba(6, 16, 40, .94); backdrop-filter: blur(8px); color: #fff;
+  opacity: 0; animation: adIn .35s var(--ease-out) forwards;
+}
+.adov.is-out { animation: adOut .26s ease forwards; }
+@keyframes adIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes adOut { to { opacity: 0; transform: scale(.97); } }
+
+.adov__bar { display: flex; align-items: center; gap: 10px; }
+.adov__tag { font-size: 12px; font-weight: 900; letter-spacing: 1.5px; background: rgba(255, 255, 255, .18); padding: 7px 11px; border-radius: 99px; }
+.adov__time { flex: 1; font-size: 14px; font-weight: 800; color: #b8cdf5; font-variant-numeric: tabular-nums; }
+.adov__btn { height: 40px; padding: 0 18px; border-radius: 99px; font-size: 15px; font-weight: 800; color: #fff; background: rgba(255, 255, 255, .16); transition: transform .3s var(--ease-spring), opacity .2s, background .2s; }
+.adov__btn:not(:disabled):hover { background: rgba(255, 255, 255, .26); transform: scale(1.05); }
+.adov__btn:not(:disabled):active { transform: scale(.93); }
+.adov__btn:disabled { opacity: .55; }
+
+.adov__card {
+  flex: 1; min-height: 0; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: 28px; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #3b8cff, #7b4dff 60%, #ff5fa2);
+}
+.adov__card::before { content: ''; position: absolute; width: 140%; aspect-ratio: 1; left: -20%; top: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .28), transparent 60%); animation: adGlow 6s ease-in-out infinite alternate; }
+@keyframes adGlow { to { transform: translate(14%, 24%) scale(1.1); } }
+.adov__card h3 { position: relative; font-size: 30px; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+.adov__card p { position: relative; font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, .85); max-width: 260px; margin: 0 auto; }
+
+.adov__prog { height: 6px; border-radius: 9px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.adov__prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #4cc3ff, #a65cff); transition: width .12s linear; }
+
+.adov__claim {
+  height: 56px; border-radius: 99px; font-size: 20px; font-weight: 900; color: #fff;
+  background: linear-gradient(180deg, #4fd392, #20a86b);
+  box-shadow: 0 10px 20px -8px rgba(32, 168, 107, .8), inset 0 2px 0 rgba(255, 255, 255, .4);
+  animation: claimPop .6s var(--ease-spring);
+}
+@keyframes claimPop { from { transform: scale(.6); opacity: 0; } }
+.adov__claim:active { transform: scale(.95); }

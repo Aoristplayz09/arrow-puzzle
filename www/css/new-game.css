@@ -1,0 +1,49 @@
+/* SECTION: new game button */
+.newgame { width: 100%; align-self: end; padding-bottom: 6px; }
+
+.newgame__btn {
+  position: relative; width: 100%; height: 88px; border-radius: 99px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 22px; color: #fff;
+  background: linear-gradient(180deg, #3f8dff 0%, #1f66f2 55%, #1553dc 100%);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .5),
+    0 22px 34px -10px rgba(20, 85, 230, .6),
+    inset 0 2px 0 rgba(255, 255, 255, .5),
+    inset 0 -8px 18px rgba(8, 40, 160, .35);
+  transition: transform .45s var(--ease-spring), box-shadow .45s var(--ease-out), filter .3s;
+  animation: btnBreath 3.2s ease-in-out infinite;
+}
+@keyframes btnBreath {
+  50% { box-shadow: 0 0 0 9px rgba(255, 255, 255, .38), 0 26px 40px -10px rgba(20, 85, 230, .7), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -8px 18px rgba(8, 40, 160, .35); }
+}
+.newgame__btn:hover { transform: translateY(-4px) scale(1.015); filter: brightness(1.06); }
+.newgame__btn:active { transform: translateY(3px) scale(.96); transition-duration: .12s; animation-play-state: paused; }
+
+.newgame__shine {
+  position: absolute; top: 0; bottom: 0; left: -40%; width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-18deg); animation: btnShine 4.2s ease-in-out infinite 1.6s;
+}
+@keyframes btnShine { 0% { left: -40%; } 40%, 100% { left: 140%; } }
+
+.newgame__icon { filter: drop-shadow(0 5px 6px rgba(0, 30, 120, .35)); transition: transform .5s var(--ease-spring); }
+.newgame__btn:hover .newgame__icon { transform: rotate(-12deg) scale(1.12); }
+.newgame__btn:active .newgame__icon { transform: rotate(8deg) scale(.9); }
+
+.newgame__text { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.newgame__text b { font-size: 36px; font-weight: 800; letter-spacing: .2px; text-shadow: 0 3px 8px rgba(0, 30, 130, .35); line-height: 1.05; }
+.newgame__text small { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: #a9c9ff; }
+.newgame__text small i { width: 28px; height: 1.5px; background: rgba(169, 201, 255, .6); border-radius: 2px; }
+.newgame__text small span { display: inline-block; }
+.newgame__text small span.is-bump { animation: levelBump .6s var(--ease-spring); }
+@keyframes levelBump { 40% { transform: scale(1.4); color: #fff; } }
+
+/* loading state after click */
+.newgame__btn.is-loading { pointer-events: none; }
+.newgame__btn.is-loading .newgame__icon { animation: gamepadBounce .6s ease-in-out infinite alternate; }
+@keyframes gamepadBounce { to { transform: translateY(-5px) rotate(8deg); } }
+.newgame__btn.is-loading::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 5px; width: 100%;
+  background: rgba(255, 255, 255, .85); transform-origin: left; animation: loadBar 1.1s var(--ease-out) forwards;
+}
+@keyframes loadBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

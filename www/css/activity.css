@@ -1,0 +1,39 @@
+/* SECTION: activity history (scrollable list below the calendar) */
+.hist { flex: 1 1 0; min-height: 120px; display: flex; flex-direction: column; gap: 8px; }
+.hist__head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; }
+.hist__head h3 { font-size: 20px; font-weight: 900; color: var(--ink); }
+.hist__head span { font-size: 13px; font-weight: 800; color: #7f97c8; }
+
+.hist__list {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding: 2px 2px 20px; scrollbar-width: thin; scrollbar-color: rgba(47, 123, 255, .3) transparent;
+  -webkit-mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 26px), transparent);
+          mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 26px), transparent);
+}
+.hist__list::-webkit-scrollbar { width: 4px; }
+.hist__list::-webkit-scrollbar-thumb { background: rgba(47, 123, 255, .3); border-radius: 4px; }
+
+.hist__day {
+  position: sticky; top: 0; z-index: 1; padding: 8px 6px 4px; font-size: 12px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: #7f97c8;
+  background: linear-gradient(180deg, #e9f1ff 55%, rgba(233, 241, 255, 0));
+}
+
+.hist__item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; margin-bottom: 8px;
+  border-radius: 22px; background: rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 8px 18px -12px rgba(30, 80, 190, .45);
+  animation: itemIn .55s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes itemIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+
+.hist__icon { flex: none; width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; color: #fff; }
+.hist__icon--level { background: linear-gradient(160deg, #5aa4ff, #1f66f2); }
+.hist__icon--daily { background: linear-gradient(160deg, #ffc83d, #ff9f0a); }
+.hist__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hist__title { font-size: 16px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist__time { font-size: 13px; font-weight: 700; color: #8ba0cc; font-variant-numeric: tabular-nums; }
+.hist__stars { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 900; color: #c07400; background: #fff4d6; border-radius: 99px; padding: 5px 10px; }
+.hist__stars svg { color: #ffb300; }
+
+.hist__empty { display: grid; place-items: center; gap: 6px; text-align: center; padding: 26px 20px; margin-top: 6px; border-radius: 22px; background: rgba(255, 255, 255, .6); color: #7f97c8; font-weight: 700; font-size: 14px; }
+.hist__empty b { color: var(--ink); font-size: 16px; }
